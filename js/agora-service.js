@@ -1,7 +1,8 @@
 // Agora Voice Chat Service
+// Конфигурация для BOX Voice Chat
 
-// ВАЖНО: Замените на ваш App ID из Agora Console
-const AGORA_APP_ID = 'YOUR_AGORA_APP_ID';
+// App ID от Agora.io
+const AGORA_APP_ID = 'eacbdf90f9b34f5aa9be2051f1e979f4';
 
 class AgoraService {
     constructor() {
@@ -94,7 +95,8 @@ class AgoraService {
             });
             
             // Подключаемся к каналу
-            // Для тестирования token = null, для продакшена нужен токен!
+            // ВНИМАНИЕ: Для тестирования token = null
+            // Для продакшена нужен сервер генерации токенов!
             this.uid = await this.client.join(
                 AGORA_APP_ID,
                 channelId,

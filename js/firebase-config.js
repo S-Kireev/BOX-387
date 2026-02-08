@@ -1,14 +1,15 @@
 // Firebase Configuration
-// ВАЖНО: Замените эти значения на ваши из Firebase Console!
+// Конфигурация для BOX Voice Chat
 
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-    appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyB54uPY01j_WVfRb-nKCz-gQZUwgqqfUUQ",
+    authDomain: "box-voice-chat.firebaseapp.com",
+    databaseURL: "https://box-voice-chat-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "box-voice-chat",
+    storageBucket: "box-voice-chat.firebasestorage.app",
+    messagingSenderId: "763649443103",
+    appId: "1:763649443103:web:e634cea8d3c96ed7d25c2a",
+    measurementId: "G-71GW8F60YP"
 };
 
 // Инициализация Firebase
