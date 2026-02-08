@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Создание иконок BOX</title>
+</head>
+<body>
+    <h2>Создание иконок для BOX</h2>
+    <p>Откройте этот файл в браузере и скачайте иконки правой кнопкой → "Сохранить изображение как..."</p>
+    
+    <h3>icon-192.png</h3>
+    <canvas id="icon192" width="192" height="192"></canvas>
+    
+    <h3>icon-512.png</h3>
+    <canvas id="icon512" width="512" height="512"></canvas>
+    
+    <script>
+        function createIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Фон
+            ctx.fillStyle = '#ff6b35';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Текст BOX
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `bold ${size * 0.3}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('BOX', size / 2, size / 2);
+            
+            // Иконка наушников
+            ctx.font = `${size * 0.2}px Arial`;
+            ctx.fillText('🎮', size / 2, size * 0.75);
+        }
+        
+        createIcon('icon192', 192);
+        createIcon('icon512', 512);
+    </script>
+</body>
+</html>

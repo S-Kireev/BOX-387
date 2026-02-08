@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>BOX - Голосовой чат</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Список каналов -->
+        <div id="channelsScreen" class="screen active">
+            <!-- Хедер -->
+            <header class="app-header">
+                <h1>BOX</h1>
+                <button id="settingsBtn" class="icon-btn">⚙️</button>
+            </header>
+
+            <!-- Профиль пользователя -->
+            <div class="user-profile">
+                <div class="avatar" id="userAvatar">?</div>
+                <div class="user-info">
+                    <h3 id="userName">Загрузка...</h3>
+                    <p><span class="status-dot"></span> Онлайн • <span id="userRole">Участник</span></p>
+                </div>
+            </div>
+
+            <!-- Заголовок секции -->
+            <div class="section-header">
+                <h4>МОИ КАНАЛЫ</h4>
+                <span id="channelCount">3 доступно</span>
+            </div>
+
+            <!-- Каналы -->
+            <div id="channelsList" class="channels-list">
+                <!-- Каналы загружаются динамически -->
+            </div>
+        </div>
+
+        <!-- Голосовой чат -->
+        <div id="voiceScreen" class="screen">
+            <!-- Хедер -->
+            <header class="app-header">
+                <button id="backBtn" class="icon-btn">←</button>
+                <h1 id="channelName">Загрузка...</h1>
+                <span id="participantCount" class="participant-badge">0/50</span>
+            </header>
+
+            <!-- Список участников -->
+            <div class="participants-section">
+                <div class="section-header">
+                    <h4>УЧАСТНИКИ</h4>
+                </div>
+                <div id="participantsList" class="participants-list">
+                    <!-- Участники загружаются динамически -->
+                </div>
+            </div>
+
+            <!-- Панель управления -->
+            <div class="control-panel">
+                <div class="controls">
+                    <button id="muteBtn" class="control-btn success">
+                        <span class="icon">🎤</span>
+                        <span class="label">Микрофон</span>
+                    </button>
+                    <button id="speakerBtn" class="control-btn info">
+                        <span class="icon">🔊</span>
+                        <span class="label">Динамик</span>
+                    </button>
+                </div>
+                <button id="leaveBtn" class="btn-danger">ПОКИНУТЬ КАНАЛ</button>
+            </div>
+        </div>
+
+        <!-- Настройки -->
+        <div id="settingsScreen" class="screen">
+            <header class="app-header">
+                <button id="closeSettingsBtn" class="icon-btn">←</button>
+                <h1>Настройки</h1>
+            </header>
+
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h3>Аккаунт</h3>
+                    <div class="setting-item">
+                        <span>Никнейм</span>
+                        <span id="settingsNickname">-</span>
+                    </div>
+                    <div class="setting-item">
+                        <span>Роль</span>
+                        <span id="settingsRole">-</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Приложение</h3>
+                    <div class="setting-item">
+                        <span>Версия</span>
+                        <span>1.0.0</span>
+                    </div>
+                </div>
+
+                <button id="logoutBtn" class="btn-danger">ВЫЙТИ ИЗ АККАУНТА</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification hidden"></div>
+
+    <!-- Загрузчик -->
+    <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <p>Подключение...</p>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    
+    <!-- Agora SDK -->
+    <script src="https://download.agora.io/sdk/release/AgoraRTC_N-4.20.0.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/agora-service.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

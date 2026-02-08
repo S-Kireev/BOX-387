@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>BOX - Голосовой чат для союза BOX-387</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="images/icon-192.png">
+</head>
+<body>
+    <div class="container">
+        <div class="login-screen">
+            <!-- Логотип -->
+            <div class="logo">
+                <div class="logo-icon">🎮</div>
+                <h1>BOX</h1>
+                <p class="tagline">Голосовой чат для союза BOX-387</p>
+            </div>
+
+            <!-- Форма входа/регистрации -->
+            <div class="auth-form">
+                <div class="form-tabs">
+                    <button class="tab-btn active" data-tab="login">Вход</button>
+                    <button class="tab-btn" data-tab="register">Регистрация</button>
+                </div>
+
+                <!-- Вход -->
+                <form id="loginForm" class="tab-content active">
+                    <div class="form-group">
+                        <label for="loginNickname">Никнейм</label>
+                        <input type="text" id="loginNickname" placeholder="Ваш никнейм" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" placeholder="Пароль" required>
+                    </div>
+                    <button type="submit" class="btn-primary">ВОЙТИ</button>
+                </form>
+
+                <!-- Регистрация -->
+                <form id="registerForm" class="tab-content">
+                    <div class="form-group">
+                        <label for="registerNickname">Никнейм</label>
+                        <input type="text" id="registerNickname" placeholder="Выберите никнейм" required minlength="3">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Пароль</label>
+                        <input type="password" id="registerPassword" placeholder="Минимум 6 символов" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerRole">Роль</label>
+                        <select id="registerRole">
+                            <option value="participant">Участник</option>
+                            <option value="r3">R3 (Офицер)</option>
+                            <option value="r4">R4 (Лидер)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+                </form>
+
+                <div id="errorMessage" class="error-message"></div>
+            </div>
+
+            <!-- Информация -->
+            <div class="info-section">
+                <p>✅ Голосовое общение до 50 человек</p>
+                <p>✅ Работает в фоне во время игры</p>
+                <p>✅ 3 канала: Резервуар, Союз, Штаб</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Загрузчик -->
+    <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <p>Подключение...</p>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
